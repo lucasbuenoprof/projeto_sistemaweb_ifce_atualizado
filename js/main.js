@@ -7,3 +7,12 @@ function confirmarExc(event) {
     alert("Registro apagado com sucesso!");
         return true;
 }
+
+function confirmarSaida(event) {
+    const confirmacao = confirm("Tem certeza que deseja sair dessa página?");
+    if (!confirmacao) {
+        event.preventDefault();
+        return false;
+    }
+    return true;
+}
