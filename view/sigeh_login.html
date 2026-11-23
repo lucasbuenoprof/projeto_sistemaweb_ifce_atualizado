@@ -5,38 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SIGEH - Login</title>
 
-    <!-- 1. BOOTSTRAP 5 CSS -->
+    <!-- BOOTSTRAP -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- 2. Font Awesome Icons -->
+    <!-- Ícones -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- 3. Seu CSS personalizado -->
+    <!-- CSS -->
     <link rel="stylesheet" href="../css/style.css">
 </head>
 
+<body class="bg-light d-flex flex-column min-vh-100">
 
-<body class="container">
-    <main>
-        <div class="card p-4 col-4 text-center">
-            <div>
-                <!-- Logo & Título -->
-                <img src="../imagens/logo_sigehsf.png" alt="Logo SIGEH" class="img-fluid mb-3" style="max-height: 70px;">    
-                <h4 class="fw-bold text-primary mb-2">
+    <!-- Conteúdo principal centralizado na vertical e horizontal -->
+    <main class="container d-flex flex-grow-1 align-items-center justify-content-center">
+        
+        <!-- Cartão de Login: Ocupa 4 de 12 colunas no computador -->
+        <div class="col-12 col-md-5 col-lg-4">
+            <div class="card shadow-sm p-4 text-center border-0 rounded-4">
+                
+                <!-- Logo -->
+                <img src="../imagens/logo_sigehsf.png" alt="Logo SIGEH" class="img-fluid w-auto mb-2" style="max-height: 60px; object-fit: contain;">
                     <i class="fa-solid fa-hospital"></i> SIGEH
                 </h4>
-                            
                 <p class="text-muted small mb-4">
                     <i class="fa-solid fa-user-lock"></i> Acesse seu Usuário
                 </p>
 
-                <!-- FORMULÁRIO -->
+                <!-- FORMULÁRIO DE ACESSO -->
                 <form action="sigeh_home.html" method="GET">
                                 
                     <!-- Campo Usuário -->
                     <div class="mb-3 text-start">
                         <label for="usuario" class="form-label fw-bold">Usuário:</label>
-                        <input type="text" class="form-control" id="usuario" name="usuario" placeholder="Digite seu usuário" >
+                        <input type="text" class="form-control" id="usuario" name="usuario" placeholder="Digite seu usuário">
                     </div>
 
                     <!-- Campo Senha -->
@@ -46,21 +48,30 @@
                     </div>    
 
                     <!-- Botão de Acesso -->
-                        <div class="d-grid gap-2 mt-4">
-                            <button class="btn btn-primary btn-lg rounded-3 fw-bold" type="submit">
-                                <i class="fa-solid fa-key me-1"></i> Acessar 
-                            </button>
-                        </div>
+                    <div class="d-grid gap-2 mt-4">
+                        <button class="btn btn-primary btn-lg rounded-3 fw-bold" type="submit">
+                            <i class="fa-solid fa-key me-1"></i> Acessar 
+                        </button>
+                    </div>
 
                     <!-- Link Esqueceu a Senha -->
-                        <div class="mt-3">
-                            <a href="#" class="text-decoration-none small text-primary">
-                                Esqueceu sua senha?</a>
-                        </div>
+                    <div class="mt-3">
+                        <a href="#" class="text-decoration-none small text-primary">
+                            Esqueceu sua senha?
+                        </a>
+                    </div>
                 </form>
+
             </div>
         </div>
+
     </main>
+
+    <!-- Rodapé  -->
+    <footer id="rodape" class="text-center text-secondary py-3 small border-top bg-white">
+        LB_Solutions™ - 2026
+    </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+</html>

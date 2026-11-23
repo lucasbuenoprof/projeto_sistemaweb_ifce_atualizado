@@ -2,16 +2,8 @@
    Configurações Gerais
    ========================================================================== */
 body {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh; 
-    margin: 0;
-    background-color: rgb(236, 239, 240);
-    color: rgb(0, 0, 0);
-    
-    /* 20px no topo e na base | 15px nas laterais esquerda/direita */
-    padding: 20px 15px;
-    
+    padding: 5px 10px;
+    margin: 8px 2px;
 }
 
 .but{
@@ -170,8 +162,9 @@ select {
 /* ==========================================================================
    TELA DE LOGIN
    ========================================================================== */
-
-
+#caixalogin {
+    align-items: center;
+  
 /* ==========================================================================
    CABEÇALHO E BOTÃO DE SAIR (header)
    ========================================================================== */

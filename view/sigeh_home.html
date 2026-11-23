@@ -3,86 +3,133 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SIGEH - Login</title>
+    <title>SIGEH - Painel Principal</title>
 
-    <!-- 1. BOOTSTRAP 5 CSS -->
+    <!--  BOOTSTRAP -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- 2. Font Awesome Icons -->
+    <!--  Ícones -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <!-- 3. Seu CSS personalizado -->
+    <!--  CSS -->
     <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
 
-  <!-- CABEÇALHO / NAVBAR BOOTSTRAP -->
-<header>
-    <nav class="navbar navbar-expand-lg mb-3 navbar-dark bg-primary shadow-sm py-2">
-        <div class="container">
-            
-            <!-- Marca / Logo do Sistema -->
-            <a class="navbar-brand fw-bold d-flex align-items-center" href="sigeh_home.html">
-                <img id="img-login" src="../imagens/logo_sigehsf.png" alt="Logo SIGEH" class="img-fluid small me-2" style="max-height: 40px;"> 
-                <h4 class="fw-bold mb-0 text-white">SIGEH</h4>
-            </a>
+<body class="bg-light d-flex flex-column min-vh-100">
 
-            <!-- Links de Navegação do Menu -->
-            <div class="collapse navbar-collapse" id="menuNavegacao">
+    <!-- CABEÇALHO -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm py-2">
+            <div class="container">
                 
-                <!-- Links do lado esquerdo -->
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
-                    <li class="nav-item">
-                        <a class="nav-link active" href="sigeh_home.html">
-                            <i class="fa-solid fa-house me-1"></i> Início
-                        </a>
-                    </li>
-                </ul>
+                <!-- Logo -->
+                <a class="navbar-brand fw-bold d-flex align-items-center" href="sigeh_home.html">
+                    <img id="img-login" src="../imagens/logo_sigehsf.png" alt="Logo SIGEH" class="img-fluid me-2" style="max-height: 40px; object-fit: contain;"> 
+                    <h4 class="fw-bold mb-0 text-white">SIGEH</h4>
+                </a>
 
-                <!-- Área de perfil / Sair do lado direito -->
-                <div class="d-flex align-items-center text-white mt-2 mt-lg-0">
-                    <span class="me-3 small">
-                        <i class="fa-solid fa-circle-user me-1"></i> Olá, <strong>Usuário</strong>
-                    </span>
-                    <a href="sigeh_login.html" class="btn btn-outline-light btn-sm rounded-pill">
-                        <i class="fa-solid fa-right-from-bracket me-1"></i> voltar
-                    </a>
+                <!-- Links do Menu -->
+                <div class="collapse navbar-collapse" id="menuNavegacao">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="sigeh_home.html">
+                                <i class="fa-solid fa-house me-1"></i> Início
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- Usuário & Botão Sair -->
+                    <div class="d-flex align-items-center text-white mt-2 mt-lg-0">
+                        <span class="me-3 small">
+                            <i class="fa-solid fa-circle-user me-1"></i> Olá, <strong>Usuário</strong>
+                        </span>
+                        <a href="sigeh_login.html" class="btn btn-outline-light btn-sm rounded-pill">
+                            <i class="fa-solid fa-right-from-bracket me-1"></i> Sair
+                        </a>
+                    </div>
                 </div>
 
             </div>
+        </nav>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="container py-4 flex-grow-1">
+        
+        <h3 class="fw-bold text-primary mb-4 text-center">
+            <i class="fa-solid fa-gauge me-2"></i>Painel de Gerenciamento Administrativo
+        </h3>
+
+        <!-- Cartões Lado a Lado -->
+        <div class="row g-4 justify-content-center">
+            
+            <!-- Bloco Pacientes -->
+            <div class="col-12 col-md-4">
+                <div class="card shadow-sm border-0 text-center h-100 rounded-3 p-3">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <i class="fa-solid fa-hospital-user text-primary display-4 mb-3"></i>
+                            <h4 class="card-title fw-bold text-dark mb-3">Pacientes</h4>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <a href="sigeh_cad_paciente.html" class="btn btn-primary fw-bold">
+                                <i class="fa-solid fa-plus me-1"></i> Cadastrar
+                            </a>
+                            <a href="sigeh_buscar_paciente.html" class="btn btn-outline-primary fw-bold">
+                                <i class="fa-solid fa-search me-1"></i> Buscar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bloco Profissionais -->
+            <div class="col-12 col-md-4">
+                <div class="card shadow-sm border-0 text-center h-100 rounded-3 p-3">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <i class="fa-solid fa-user-doctor text-primary display-4 mb-3"></i>
+                            <h4 class="card-title fw-bold text-dark mb-3">Profissionais</h4>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <a href="sigeh_cad_profissional.html" class="btn btn-primary fw-bold">
+                                <i class="fa-solid fa-plus me-1"></i> Cadastrar
+                            </a>
+                            <a href="sigeh_buscar_proficional_2.html" class="btn btn-outline-primary fw-bold">
+                                <i class="fa-solid fa-search me-1"></i> Buscar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bloco Prontuários -->
+            <div class="col-12 col-md-4">
+                <div class="card shadow-sm border-0 text-center h-100 rounded-3 p-3">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <i class="fa-solid fa-notes-medical text-primary display-4 mb-3"></i>
+                            <h4 class="card-title fw-bold text-dark mb-3">Prontuários</h4>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <a href="#" class="btn btn-primary fw-bold disabled">
+                                <i class="fa-solid fa-plus me-1"></i> Cadastrar
+                            </a>
+                            <a href="#" class="btn btn-outline-primary fw-bold disabled">
+                                <i class="fa-solid fa-search me-1"></i> Buscar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
-    </nav>
-</header>
-        <main>
-            
-            <nav id="painel-adm">
-                <fieldset>
-                    <legend><h2> Painel de Gerenciamento Administrativo </h2></legend>
-                <div class="opçao">
-                    Pacientes
-                    <a href="sigeh_cad_paciente.html">Cadastrar</a>
-                    <a href="sigeh_buscar_paciente.html">Buscar</a>
-                </div>
 
-                <div class="opçao">
-                    Profissionais
-                    <a href="sigeh_cad_profissional.html">Cadastrar</a>
-                    <a href="sigeh_buscar_proficional.html">Buscar</a>
-                </div>
+    </main>
 
-                <div class="opçao">
-                    Prontuários
-                    <a href="#">Cadastrar</a>
-                    <a href="#">Buscar</a>
-                </div>
-                 </fieldset>
-            </nav>  
-            
-        </main>
-
-    <hr class="border-secondary mt-3 opacity-50">
-    <footer id="rodape" class="text-center text-secondary p-auto m-auto  small bg-transparent">
+    <!-- RODAPÉ  -->
+    <footer id="rodape" class="text-center text-secondary py-3 small border-top bg-white">
         LB_Solutions™ - 2026
     </footer>
-    </body>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
 </html>
