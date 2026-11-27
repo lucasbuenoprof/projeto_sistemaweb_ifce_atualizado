@@ -14,47 +14,28 @@
     <!-- 3. Seu CSS personalizado -->
     <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
-
-  <!-- CABEÇALHO / NAVBAR BOOTSTRAP -->
-<header>
-    <nav class="navbar navbar-expand-lg mb-2 navbar-dark bg-primary shadow-sm py-2">
-        <div class="container">
-            
-            <!-- Marca / Logo do Sistema -->
-            <a class="navbar-brand fw-bold d-flex align-items-center" href="sigeh_home.html">
-                <img id="img-login" src="../imagens/logo_sigehsf.png" alt="Logo SIGEH" class="img-fluid small me-2" style="max-height: 40px;"> 
-                <h4 class="fw-bold mb-0 text-white">SIGEH</h4>
-            </a>
-
-            <!-- Links de Navegação do Menu -->
-            <div class="collapse navbar-collapse" id="menuNavegacao">
+<body class="bg-light d-flex flex-column min-vh-100">
+    <!-- CABEÇALHO -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm py-2">
+            <div class="container">
                 
-                <!-- Links do lado esquerdo -->
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
-                    <li class="nav-item">
-                        <a class="nav-link active" href="sigeh_home.html">
-                            <i class="fa-solid fa-house me-1"></i> Início
-                        </a>
-                    </li>
-                </ul>
-
-                <!-- Área de perfil / Sair do lado direito -->
+                <!-- Logo e sair -->
+                <a class="navbar-brand fw-bold d-flex align-items-center" href="sigeh_home.html">
+                    <img id="img-login" src="../imagens/logo_sigehsf.png" alt="Logo SIGEH" class="img-fluid me-2" style="max-height: 40px; object-fit: contain;"> 
+                    <h4 class="fw-bold mb-0 text-white">SIGEH</h4>
+                </a>
                 <div class="d-flex align-items-center text-white mt-2 mt-lg-0">
-                    <span class="me-3 small">
-                        <i class="fa-solid fa-circle-user me-1"></i> Olá, <strong>Usuário</strong>
-                    </span>
-                    <a href="sigeh_home.html" class="btn btn-outline-light btn-sm rounded-pill">
-                        <i class="fa-solid fa-right-from-bracket me-1"></i> Voltar
-                    </a>
+                            <a href="sigeh_login.html" onclick="confirmarSaida(event)" class="btn btn-outline-light btn-sm rounded-pill">
+                                <i class="fa-solid fa-right-from-bracket me-1"></i> Sair
+                            </a>
                 </div>
 
             </div>
-        </div>
-    </nav>
-</header>
+        </nav>
+    </header>
 
-    <main>
+    <main class="container py-4 flex-grow-1">
         <!-- Caixa de Busca -->
         <div class="tab-container">
             <legend>Busca de Profissionais</legend>
