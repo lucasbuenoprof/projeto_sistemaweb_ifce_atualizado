@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGEH - Cad_Prontuário</title>
+
+    <!-- 1. BOOTSTRAP 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- 2. Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- 3. Seu CSS personalizado -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+    <!-- CABEÇALHO -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm py-2">
+            <div class="container">
+                <!-- Logo e sair -->
+                <a class="d-flex align-items-center" href="sigeh_home.html">
+                    <img id="img-login" src="../imagens/logo_sigehsf.png" alt="Logo SIGEH" class="img-fluid me-2" style="max-height: 40px; object-fit: contain;"> 
+                    <h4 class="fw-bold mb-0 text-white">SIGEH</h4>
+                </a>
+                
+                <a href="sigeh_home.html" onclick="confirmarSaida(event)" class="btn btn-outline-light btn-sm rounded-pill">
+                    <i class="fa-solid fa-right-from-bracket me-1"></i> Sair
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="container py-4 flex-grow-1">
+        
+        <h2 class="fw-bold text-primary mb-4 text-center">
+            <i class="fa-solid fa-notes-medical me-2"></i>Cadastro de Prontuário Médico
+        </h2>
+
+        <form action="sigeh_home.html" method="GET">
+            <div class="row g-4">
+                
+                <!-- Caixa 1: Dados do Atendimento -->
+                <div class="col-md-6">
+                    <div class="card shadow-sm border-0 h-100 rounded-3 p-3">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold text-primary mb-3">
+                                <i class="fa-solid fa-clipboard-user me-2"></i>Informações do Atendimento
+                            </h5>
+                            
+                            <!-- Seleção Simulação de Paciente -->
+                            <div class="mb-3">
+                                <label for="paciente" class="form-label fw-bold">Paciente:</label>
+                                <select class="form-select" id="paciente" name="paciente">
+                                    <option value="" selected disabled>Selecione o paciente...</option>
+                                    <option value="1">Marcela Silva do Nascimento (Prontuário: 000015)</option>
+                                    <option value="2">Francisco Carlos dos Santos (Prontuário: 000016)</option>
+                                </select>
+                            </div>    
+
+                            <!-- Seleção Simulação de Profissional -->
+                            <div class="mb-3">
+                                <label for="profissional" class="form-label fw-bold">Profissional Responsável:</label>
+                                <select class="form-select" id="profissional" name="profissional" >
+                                    <option value="" selected disabled>Selecione o médico/enfermeiro...</option>
+                                    <option value="1">Dr. Camila Sousa Fernandes (Emergência)</option>
+                                    <option value="2">Enf. Fernando do Nascimento (Oncologia)</option>
+                                </select>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">       
+                                    <label for="data_atendimento" class="form-label fw-bold">Data do Atendimento:</label>
+                                    <input type="date" class="form-control" id="data_atendimento" name="data_atendimento">
+                                </div>
+                                <div class="col-md-6 mb-3">       
+                                    <label for="hora_atendimento" class="form-label fw-bold">Horário:</label>
+                                    <input type="time" class="form-control" id="hora_atendimento" name="hora_atendimento">
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="tipo_atendimento" class="form-label fw-bold">Tipo de Atendimento:</label>
+                                <select class="form-select" id="tipo_atendimento" name="tipo_atendimento">
+                                    <option value="consulta">Consulta de Rotina</option>
+                                    <option value="emergencia">Emergência / Urgência</option>
+                                    <option value="retorno">Retorno</option>
+                                    <option value="exame">Avaliação de Exames</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Caixa 2: Registro Clínico -->
+                <div class="col-md-6">
+                    <div class="card shadow-sm border-0 h-100 rounded-3 p-3">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold text-primary mb-3">
+                                <i class="fa-solid fa-file-medical me-2"></i>Avaliação Clínica
+                            </h5>
+
+                            <div class="mb-3">
+                                <label for="queixa_principal" class="form-label fw-bold">Queixa Principal / Sintomas:</label>
+                                <textarea class="form-control" id="queixa_principal" name="queixa_principal" rows="3" placeholder="Descreva os sintomas relatados pelo paciente..."></textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="diagnostico" class="form-label fw-bold">Diagnóstico / Hipótese Clínica:</label>
+                                <input type="text" class="form-control" id="diagnostico" name="diagnostico" placeholder="Informe o diagnóstico ou código CID">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="prescricao" class="form-label fw-bold">Prescrição / Medicamentos:</label>
+                                <textarea class="form-control" id="prescricao" name="prescricao" rows="3" placeholder="Medicamentos dosados, orientações de uso..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Botões de Ação na Base -->
+            <div class="d-flex justify-content-end gap-2 mt-4">
+                <button class="btn btn-secondary px-4 fw-bold" type="reset">
+                    <i class="fa-solid fa-rotate-left me-1"></i> Limpar
+                </button>
+                <button class="btn btn-primary px-4 fw-bold" type="submit">
+                    <i class="fa-solid fa-floppy-disk me-1"></i> Salvar Prontuário
+                </button>
+            </div>
+        </form>
+    </main>
+
+
+    <footer id="rodape" class="text-center text-secondary py-3 small border-top bg-white">
+        LB_Solutions™ - 2026
+    </footer>  
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

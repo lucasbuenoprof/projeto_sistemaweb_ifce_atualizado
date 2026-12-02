@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGEH - Busca de Prontuários</title>
+
+    <!-- 1. BOOTSTRAP 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- 2. Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- 3. Seu CSS personalizado -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+    <!-- CABEÇALHO -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm py-2">
+            <div class="container d-flex align-items-center justify-content-between">
+                <!-- Logo e Marca -->
+                <a class="navbar-brand fw-bold d-flex align-items-center" href="sigeh_home.html">
+                    <img id="img-login" src="../imagens/logo_sigehsf.png" alt="Logo SIGEH" class="img-fluid me-2" style="max-height: 40px; object-fit: contain;"> 
+                    <h4 class="fw-bold mb-0 text-white">SIGEH</h4>
+                </a>
+                
+                <!-- Botão de Sair -->
+                <a href="sigeh_home.html" onclick="confirmarSaida(event)" class="btn btn-outline-light btn-sm rounded-pill px-3">
+                    <i class="fa-solid fa-right-from-bracket me-1"></i> Sair
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="container py-4 flex-grow-1">
+        
+        <!-- Cartão 1: Filtros de Busca -->
+        <div class="card shadow-sm border-0 mb-4 rounded-3">
+            <div class="card-body p-4">
+                <h5 class="card-title fw-bold text-primary mb-3">
+                    <i class="fa-solid fa-magnifying-glass me-2"></i>Busca de Prontuários Médicos
+                </h5>
+
+                <form action="#" method="GET">
+                    <div class="row g-3">
+                        <!-- Busca por Nome ou Nº do Prontuário -->
+                        <div class="col-md-5">
+                            <label for="busca" class="form-label fw-bold">Paciente ou Nº do Prontuário:</label>
+                            <input type="text" class="form-control" id="busca" name="busca" placeholder="Digite o nome ou número">
+                        </div>
+
+                        <!-- Filtro por Data do Atendimento -->
+                        <div class="col-md-3">
+                            <label for="data_atendimento" class="form-label fw-bold">Data do Atendimento:</label>
+                            <input type="date" class="form-control" id="data_atendimento" name="data_atendimento">
+                        </div>
+
+                        <!-- Filtro por Tipo de Atendimento -->
+                        <div class="col-md-2">
+                            <label for="tipo" class="form-label fw-bold">Tipo:</label>
+                            <select class="form-select" id="tipo" name="tipo">
+                                <option value="">Todos</option>
+                                <option value="consulta">Consulta</option>
+                                <option value="emergencia">Emergência</option>
+                                <option value="retorno">Retorno</option>
+                            </select>
+                        </div>
+
+                        <!-- Botão Buscar -->
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button class="btn btn-primary w-100 fw-bold" type="submit">
+                                <i class="fa-solid fa-search me-1"></i> Buscar
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Cartão 2: Tabela de Resultados -->
+        <div class="card shadow-sm border-0 rounded-3">
+            <div class="card-body p-4">
+                <h5 class="card-title fw-bold text-primary mb-3">
+                    <i class="fa-solid fa-notes-medical me-2"></i>Lista de Prontuários Registrados
+                </h5>
+
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover align-middle mb-0">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>Nº Prontuário</th>
+                                <th>Paciente</th>
+                                <th>Profissional</th>
+                                <th>Data / Hora</th>
+                                <th>Tipo</th>
+                                <th>Diagnóstico</th>
+                                <th class="text-center">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="badge bg-secondary">#000015</span></td>
+                                <td>Marcela Silva do Nascimento</td>
+                                <td>Dr. Camila Sousa Fernandes</td>
+                                <td>02/12/2026 14:30</td>
+                                <td><span class="badge bg-danger">Emergência</span></td>
+                                <td>Cefaleia Intensa</td>
+                                <td class="text-center">
+                                    <button class="btn btn-warning btn-sm me-1 text-white fw-bold" type="button">
+                                        <i class="fa-solid fa-pen"></i> Editar
+                                    </button>
+                                    <button class="btn btn-danger btn-sm fw-bold" type="button" onclick="confirmarExc(event)">
+                                        <i class="fa-solid fa-trash"></i> Excluir
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge bg-secondary">#000016</span></td>
+                                <td>Francisco Carlos dos Santos</td>
+                                <td>Enf. Fernando do Nascimento</td>
+                                <td>01/12/2026 09:15</td>
+                                <td><span class="badge bg-success">Consulta</span></td>
+                                <td>Hipertensão Arterial</td>
+                                <td class="text-center">
+                                    <button class="btn btn-warning btn-sm me-1 text-white fw-bold" type="button">
+                                        <i class="fa-solid fa-pen"></i> Editar
+                                    </button>
+                                    <button class="btn btn-danger btn-sm fw-bold" type="button" onclick="confirmarExc(event)">
+                                        <i class="fa-solid fa-trash"></i> Excluir
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer id="rodape" class="text-center text-secondary py-3 small border-top bg-white">
+        LB_Solutions™ - 2026
+    </footer>  
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>
