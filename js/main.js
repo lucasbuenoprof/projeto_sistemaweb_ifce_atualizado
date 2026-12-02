@@ -16,3 +16,11 @@ function confirmarSaida(event) {
     }
     return true;
 }
+
+
+function salvarFormulario(event) {
+  
+    event.preventDefault(); 
+    alert("Salvo com sucesso!");
+    window.location.href = "sigeh_home.html";
+}
